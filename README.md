@@ -1,3 +1,7 @@
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/kaiakenal93-arch/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/kaiakenal93-arch/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+
 # Friday Finder — real Black Friday deals, checked 28 Nov 2026
 
 A static, offline deal-finder site: 54 verified Black Friday deals at 13 stores,
@@ -5,6 +9,8 @@ each with sale price, usual price, computed discount, store link, check time (UT
 and an honest "is it really a deal" signal. Search, category chips, store filter,
 discount filter (≥30% / ≥50%) and five sorts all work in the browser with no
 network requests at all.
+
+Built for the make.fun bounty [Build the best real Black Friday deal finder](https://make.fun/bounty/black-friday-deal-finder-01) ($250 in USDC).
 
 ## How the deals were checked
 
