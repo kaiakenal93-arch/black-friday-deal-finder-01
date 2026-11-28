@@ -173,6 +173,39 @@ function resetFilters() {
   render();
 }
 
+// Shareable filter URLs: ?category=TVs&minOff=50&store=Best+Buy&sort=pct&q=tv
+// Every param is validated against the known lists; anything else is ignored,
+// so a bad link can never break the board. Runs once, before the first render.
+function applyUrlParams() {
+  if (typeof location === "undefined" || !location.search) return;
+  let params;
+  try {
+    params = new URLSearchParams(location.search);
+  } catch {
+    return;
+  }
+  const category = params.get("category");
+  if (category !== null && (category === "All" || CATEGORIES.includes(category))) {
+    state.category = category;
+  }
+  const store = params.get("store");
+  if (store !== null && (store === "All" || STORES.includes(store))) {
+    state.store = store;
+  }
+  const minOff = params.get("minOff");
+  if (minOff !== null) {
+    const n = Number(minOff);
+    if (n === 0 || n === 30 || n === 50) state.minOff = n;
+  }
+  const sort = params.get("sort");
+  if (sort !== null && ["best", "pct", "saved", "low", "high"].includes(sort)) {
+    state.sort = sort;
+  }
+  const q = params.get("q");
+  if (q !== null) state.query = q.slice(0, 100);
+}
+
+applyUrlParams();
 window.addEventListener("hashchange", render);
 render();
 
