@@ -118,3 +118,21 @@ Each ≤256 KiB, long side ≤1280, short side ≥360. After replacing, re-run
    deal store links in data.js, no `eval` / `new Function` / service worker /
    cookies, no "judge" text anywhere. First-load gzip: index 1,268 B, CSS
    2,179 B, app.js 2,330 B, data.js 5,211 B, views.js 2,058 B (~13 KB total).
+
+## Fix: shareable filter URLs (28 Nov, ~18:45 WIB)
+- `app/app.js` gained `applyUrlParams()`, run once before the first render.
+  It reads `location.search` and applies validated params to state:
+  `category` (must be in CATEGORIES or "All"), `store` (in STORES or "All"),
+  `minOff` (only 0/30/50), `sort` (best/pct/saved/low/high), `q` (plain string,
+  max 100 chars). Invalid values are ignored; empty/missing `location.search`
+  is guarded, so the DOM-stub harness still works unchanged.
+- Purpose: a filtered view can be opened by link — e.g. screenshot 3 is
+  `app/?category=TVs&minOff=50` ("2 of 54 deals shown"). Also a real feature:
+  filtered links are shareable.
+- Verified with a DOM stub (`/tmp/df-fix-test.mjs`, not committed):
+  `?category=TVs&minOff=50` → 2 cards, "2 of 54 deals shown";
+  empty search → 54 cards; `?category=Bogus&minOff=99&sort=bogus&store=Nowhere`
+  → ignored, 54 cards; `?store=Best+Buy&sort=low` → 7 cards (matches the
+  earlier "Best Buy = 7" assertion). `__shotReady` true in all runs.
+- `main.ts` twice after the fix: byte-identical. No new external refs
+  (grep: zero http/https outside the store links in data.js).
